@@ -14,6 +14,7 @@ from routes.billing import _cron_authorized
 
 router = APIRouter(prefix="/superadmin/data-retention", tags=["Retencion de datos"])
 cron_router = APIRouter(prefix="/cron", tags=["Cron"])
+_tasks: set = set()
 
 
 def _require_superadmin(user: dict):
@@ -26,7 +27,9 @@ async def cron_data_retention(request: Request):
     # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
     if not _cron_authorized(request):
         raise HTTPException(status_code=401, detail="Unauthorized")
-    asyncio.create_task(run_retention_cycle())
+    task = asyncio.create_task(run_retention_cycle())
+    _tasks.add(task)
+    task.add_done_callback(_tasks.discard)
     return {"ok": True}
 
 

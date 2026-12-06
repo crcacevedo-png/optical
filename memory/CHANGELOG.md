@@ -1065,3 +1065,9 @@ Auditoria de seguridad completa (read-only) con 2 findings CRITICOS (P0) y vario
 - LegalFooter en /login, /registro, /contacto, /solicitar-plan, /forgot-password y MainLayout.
 - Settings: texto de proveedores + enlace `/privacidad#proveedores`. index.html lang=es + descripción. Fuentes Inter/Outfit/Manrope self-hosted (@fontsource), sin Google Fonts. PostHog intacto.
 - Probado: iteration_23.json (todo OK tras reiniciar frontend por index.html).
+
+## 2026-12-06 — Retención y borrado de datos (Fase 3) + retiro de PostHog
+- `data_retention.py` + `routes/data_retention.py`: día 0 aviso, 0-30 exportación propia (admin) bajo el muro de pago, día 25 recordatorio, día 83 aviso final, día 90 borrado automático de datos clínicos y de pacientes (11 colecciones; ventas/inventario/usuarios/cobros/auditoría se conservan). Requiere aviso día 83 enviado ≥6 días antes; interruptor de pausa y simulación en `/admin/borrado-datos` (superadmin). Cron `data-retention` diario 09:00 UTC en `.emergent/crons.yml`.
+- PostHog eliminado de `index.html`; textos legales v1.1.
+- Limitación: Object Storage no tiene API de borrado; los adjuntos quedan sin referencias (inaccesibles) pero no se eliminan físicamente.
+- Probado: iteration_24.json.

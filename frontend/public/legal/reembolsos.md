@@ -1,6 +1,6 @@
 ---
 title: Política de Reembolsos
-version: 1.0
+version: 1.1
 effective: 2026-12-06
 ---
 

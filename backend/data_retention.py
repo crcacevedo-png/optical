@@ -100,12 +100,12 @@ def _fmt_date(iso) -> str:
     return dt.strftime("%d/%m/%Y") if dt else ""
 
 
-async def _notify_admin(company: dict, kind: str, info: dict):
+async def _notify_admin(company: dict, kind: str, info: dict) -> bool:
     from dunning import _get_company_admin, _app_url
     from email_service import queue_email, render_retention_notice
     admin = await _get_company_admin(company)
     if not admin or not admin.get("email"):
-        return
+        return False
     html = render_retention_notice(
         admin_name=admin.get("name", "Administrador"), company_name=company.get("name", "tu optica"),
         kind=kind, export_until=_fmt_date(info["export_until"]), purge_on=_fmt_date(info["purge_on"]),
@@ -114,6 +114,12 @@ async def _notify_admin(company: dict, kind: str, info: dict):
     subject = ("[Cortexia] Aviso final: tus datos se eliminaran en 7 dias" if kind == "day83"
                else "[Cortexia] Recordatorio: exporta tus datos antes de que termine el plazo")
     await queue_email(admin["email"], subject, html, tag=f"retention_{kind}")
+    return True
+
+
+async def _release_notice(company: dict, kind: str):
+    await db.companies.update_one({"_id": company["_id"]}, {"$unset": {
+        f"retention_notices.{kind}": "", f"retention_notices.{kind}_at": ""}})
 
 
 async def _claim_notice(company: dict, kind: str) -> bool:
@@ -186,8 +192,11 @@ async def run_retention_cycle(now: datetime | None = None, dry_run: bool = False
             kind = "day25" if action == "remind_25" else "day83"
             try:
                 if await _claim_notice(company, kind):
-                    await _notify_admin(company, kind, retention_info(company, now))
+                    if not await _notify_admin(company, kind, retention_info(company, now)):
+                        await _release_notice(company, kind)
+                        entry["error"] = "sin_admin_con_correo"
             except Exception as e:
+                await _release_notice(company, kind)
                 logger.error("[retention] aviso %s fallo para %s: %s", kind, company["_id"], e)
         elif not dry_run and action == "purge":
             try:
