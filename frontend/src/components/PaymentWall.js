@@ -2,8 +2,10 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, formatApiErrorDetail, useAuth } from '../context/AuthContext';
 import { Button } from './ui/button';
-import { Lock, CreditCard, RefreshCw, LifeBuoy, LogOut } from 'lucide-react';
+import { Lock, CreditCard, RefreshCw, LifeBuoy, LogOut, Download, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+
+const fmtDate = (iso) => (iso ? new Date(iso).toLocaleDateString('es-GT', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
 
 const fmt = (n, cur = 'USD') => {
   const c = (cur || 'USD').toUpperCase();
@@ -20,6 +22,7 @@ export function PaymentWall() {
   const isAdmin = user?.role === 'admin';
   const [status, setStatus] = useState(user?.billing || null);
   const [portalLoading, setPortalLoading] = useState(false);
+  const [exporting, setExporting] = useState(false);
 
   const refresh = useCallback(async () => {
     try {
@@ -50,6 +53,29 @@ export function PaymentWall() {
     } catch (err) {
       toast.error(formatApiErrorDetail(err.response?.data?.detail) || 'No se pudo abrir el portal de pago.');
       setPortalLoading(false);
+    }
+  };
+
+  const handleExport = async () => {
+    setExporting(true);
+    const toastId = toast.loading('Generando exportación de tus datos...');
+    try {
+      const res = await api.get('/api/data-export/full-database', { responseType: 'blob' });
+      const cd = res.headers?.['content-disposition'] || '';
+      const m = cd.match(/filename="?([^"]+)"?/);
+      const url = URL.createObjectURL(new Blob([res.data]));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = m ? m[1] : `Cortexia_Export_${Date.now()}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast.success('Exportación descargada', { id: toastId });
+    } catch (err) {
+      toast.error('No se pudo exportar. Escribe a info@cortexiagt.com', { id: toastId });
+    } finally {
+      setExporting(false);
     }
   };
 
@@ -122,6 +148,34 @@ export function PaymentWall() {
               Elegir un plan y pagar
             </Button>
           </div>
+
+          {status?.retention && (
+            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 space-y-3" data-testid="payment-wall-retention">
+              <p className="text-sm text-slate-700 flex items-start gap-2">
+                <Trash2 className="w-4 h-4 mt-0.5 text-amber-700 shrink-0" />
+                <span>
+                  Si la cuenta sigue suspendida, el <strong data-testid="payment-wall-purge-date">{fmtDate(status.retention.purge_on)}</strong> se
+                  eliminarán de forma definitiva los datos de pacientes y datos clínicos.
+                </span>
+              </p>
+              {status.retention.export_available ? (
+                <>
+                  <p className="text-xs text-slate-600">
+                    Puedes exportar tus datos tú mismo hasta el <strong>{fmtDate(status.retention.export_until)}</strong>.
+                  </p>
+                  <Button variant="outline" onClick={handleExport} disabled={exporting}
+                    className="w-full h-10 bg-white" data-testid="payment-wall-export-btn">
+                    <Download className="w-4 h-4 mr-2" /> {exporting ? 'Generando...' : 'Exportar mis datos (Excel)'}
+                  </Button>
+                </>
+              ) : (
+                <p className="text-xs text-slate-600" data-testid="payment-wall-export-by-request">
+                  El plazo de exportación por tu cuenta terminó. Para recibir una copia de tus datos, escribe a{' '}
+                  <a className="underline" href="mailto:info@cortexiagt.com">info@cortexiagt.com</a>.
+                </p>
+              )}
+            </div>
+          )}
 
           <div className="flex items-center justify-center gap-2 text-xs text-slate-500 pt-1">
             <RefreshCw className="w-3.5 h-3.5" />

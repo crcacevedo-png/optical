@@ -24,6 +24,15 @@ _BILLING_WALL_ALLOWED = ("/api/auth/", "/api/billing/", "/api/plans")
 def _billing_wall_allowed(path: str) -> bool:
     return any(path.startswith(p) for p in _BILLING_WALL_ALLOWED)
 
+
+def _suspended_export_allowed(path: str, user: dict, company: dict) -> bool:
+    """El admin puede exportar sus datos durante los primeros 30 dias de suspension."""
+    if user.get("role") != "admin" or not path.startswith("/api/data-export/"):
+        return False
+    from data_retention import retention_info
+    info = retention_info(company)
+    return bool(info and info["export_available"])
+
 def get_jwt_secret() -> str:
     return os.environ["JWT_SECRET"]
 
@@ -123,7 +132,7 @@ async def get_current_user(request: Request) -> dict:
             try:
                 company = await db.companies.find_one(
                     {"_id": ObjectId(user["company_id"])},
-                    {"is_active": 1, "billing_state": 1, "is_courtesy": 1},
+                    {"is_active": 1, "billing_state": 1, "is_courtesy": 1, "suspended_at": 1, "data_purged_for": 1},
                 )
                 if company and company.get("is_active") is False:
                     raise HTTPException(status_code=401, detail="Optica desactivada. Contacta al equipo de Cortexia.")
@@ -131,7 +140,8 @@ async def get_current_user(request: Request) -> dict:
                 # operacion excepto auth/billing/planes (para que el admin pueda pagar).
                 if (company and company.get("billing_state") == "suspended"
                         and not company.get("is_courtesy")
-                        and not _billing_wall_allowed(request.url.path)):
+                        and not _billing_wall_allowed(request.url.path)
+                        and not _suspended_export_allowed(request.url.path, user, company)):
                     raise HTTPException(status_code=402, detail="cuenta_suspendida")
             except HTTPException:
                 raise

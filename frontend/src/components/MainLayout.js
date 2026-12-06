@@ -13,7 +13,7 @@ import { ScrollArea } from '../components/ui/scroll-area';
 import { 
   LayoutDashboard, Users, Calendar, FileText, Package, 
   ShoppingCart, DollarSign, Building2, UserCog, BarChart3,
-  Glasses, LogOut, Menu, X, ChevronDown, ClipboardList, Store, Eye, Settings, Truck, CreditCard, Megaphone, Key, ShieldAlert, Rocket, Activity, HandCoins, LifeBuoy, Tent, Sparkles, Mail, UserPlus, Banknote, Wallet
+  Glasses, LogOut, Menu, X, ChevronDown, ClipboardList, Store, Eye, Settings, Truck, CreditCard, Megaphone, Key, ShieldAlert, Rocket, Activity, HandCoins, LifeBuoy, Tent, Sparkles, Mail, UserPlus, Banknote, Wallet, Trash2
 } from 'lucide-react';
 import { LegalFooter } from '../components/legal/LegalFooter';
 import {
@@ -73,6 +73,7 @@ export default function MainLayout() {
     { path: '/admin/health', icon: Activity, label: 'Salud Sistema' },
     { path: '/admin/correos', icon: Mail, label: 'Correos' },
     { path: '/admin/leads', icon: UserPlus, label: 'Solicitudes' },
+    { path: '/admin/borrado-datos', icon: Trash2, label: 'Borrado de datos' },
     { path: '/users', icon: UserCog, label: 'Usuarios' },
     { path: '/settings', icon: Settings, label: 'Configuracion' },
   ] : [

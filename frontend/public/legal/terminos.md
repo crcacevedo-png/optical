@@ -1,6 +1,6 @@
 ---
 title: Términos y Condiciones
-version: 1.0
+version: 1.1
 effective: 2026-12-06
 ---
 
@@ -25,7 +25,7 @@ El servicio se ofrece en distintos planes (incluido un plan gratuito con funcion
 - Las suscripciones de pago se cobran por adelantado, de forma mensual o anual, mediante Stripe. Las condiciones de devolución están en la [Política de Reembolsos](/reembolsos).
 - **Impago:** si un cobro falla, se otorga un período de gracia de **3 días** para regularizarlo. Vencido ese plazo sin pago, la cuenta se **suspende**: no se podrá operar con ella hasta regularizar el pago.
 - **Cancelación:** el Cliente puede cancelar su suscripción en cualquier momento. Al cancelar, la cuenta queda **suspendida**; no se convierte automáticamente al plan gratuito.
-- **Suspensión y datos:** durante la suspensión los datos se conservan por **3 meses** y luego se eliminan de forma definitiva, según lo descrito en la [Política de Privacidad](/privacidad#retencion).
+- **Suspensión y datos:** durante la suspensión, el administrador puede exportar sus datos por su cuenta durante los primeros **30 días**. Si la cuenta sigue suspendida a los **90 días**, se eliminan de forma definitiva los datos de pacientes y datos clínicos, según lo descrito en la [Política de Privacidad](/privacidad#retencion). Enviaremos avisos por correo previos a esa fecha.
 
 ## 5. Tratamiento de datos de pacientes {#datos}
 

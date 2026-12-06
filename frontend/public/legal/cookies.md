@@ -1,6 +1,6 @@
 ---
 title: Política de Cookies
-version: 1.0
+version: 1.1
 effective: 2026-12-06
 ---
 
@@ -24,9 +24,7 @@ Las tres cookies se envían únicamente por conexión segura (HTTPS) y se elimin
 
 ## 3. Cookies de analítica y publicidad {#analitica}
 
-[[PENDIENTE: depende de la decisión sobre PostHog. No debe afirmarse «sin cookies de analítica ni de publicidad» mientras la herramienta de analítica siga activa en el sitio]]
-
-No usamos cookies con fines de publicidad ni de seguimiento entre sitios. [[PENDIENTE: confirmar esta afirmación junto con la decisión sobre la analítica]]
+**No usamos cookies de analítica ni de publicidad.** Tampoco usamos herramientas de seguimiento de terceros ni cookies de seguimiento entre sitios: las únicas cookies del sitio son las tres esenciales de la sección anterior.
 
 ## 4. Cómo gestionar las cookies {#gestionar}
 

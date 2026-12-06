@@ -47,6 +47,7 @@ import VerifyRegistrationPage from './pages/VerifyRegistrationPage';
 import LeadsAdminPage from './pages/LeadsAdminPage';
 import CollectionsPage from './pages/CollectionsPage';
 import LegalPage from './pages/LegalPage';
+import DataPurgePage from './pages/DataPurgePage';
 import './App.css';
 
 function App() {
@@ -101,6 +102,7 @@ function App() {
             <Route path="admin/audit" element={<AuditLogPage />} />
             <Route path="admin/health" element={<HealthMetricsPage />} />
             <Route path="admin/correos" element={<RequireSuperAdmin><EmailQueuePage /></RequireSuperAdmin>} />
+            <Route path="admin/borrado-datos" element={<RequireSuperAdmin><DataPurgePage /></RequireSuperAdmin>} />
             <Route path="admin/leads" element={<RequireSuperAdmin><LeadsAdminPage /></RequireSuperAdmin>} />
             <Route path="finance" element={<FinancePage />} />
             <Route path="branches" element={<BranchesPage />} />

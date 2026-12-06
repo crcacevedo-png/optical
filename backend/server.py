@@ -21,7 +21,7 @@ from routes import (
     cash_register, support_tickets, billing, jornadas, jornada_ops, jornada_consignment,
     superadmin_retention, reactivation_feedback, sessions, security_reports, user_guide,
     email_queue_admin, leads, registration, patients_import,
-    clinical_exams, clinical_adaptations, clinical_rx,
+    clinical_exams, clinical_adaptations, clinical_rx, data_retention,
 )
 
 app = FastAPI(title="Cortexia Optical API")
@@ -77,6 +77,8 @@ api_router.include_router(clinical_exams.router)
 api_router.include_router(clinical_adaptations.router)
 api_router.include_router(clinical_rx.router)
 api_router.include_router(billing.cron_router)
+api_router.include_router(data_retention.router)
+api_router.include_router(data_retention.cron_router)
 api_router.include_router(registration.cron_router)
 # Cron de la plataforma (Bearer WEBHOOK_CRON_SECRET) va bajo /api/cron/* via api_router.
 

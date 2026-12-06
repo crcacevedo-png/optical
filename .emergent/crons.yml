@@ -13,3 +13,10 @@ crons:
     method: POST
     # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
     enabled: true
+  - name: data-retention
+    description: "Avisos de exportacion (dia 25 y 83) y borrado de datos clinicos a los 90 dias de suspension"
+    cron: "0 9 * * *"
+    endpoint: "{{BASE_URL}}/api/cron/data-retention"
+    method: POST
+    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+    enabled: true

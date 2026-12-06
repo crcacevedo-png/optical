@@ -33,6 +33,7 @@ from email_service import (
     render_suspension_notice, render_payment_restored,
 )
 from routes.notifications import create_notification
+from data_retention import retention_info
 
 logger = logging.getLogger(__name__)
 
@@ -84,6 +85,7 @@ def build_billing_snapshot(company: dict) -> dict:
         "has_subscription": bool(company.get("stripe_customer_id")),
         "amount_mismatch": bool(company.get("amount_mismatch")),
         "is_exempt": False,
+        "retention": retention_info(company),
     }
 
 

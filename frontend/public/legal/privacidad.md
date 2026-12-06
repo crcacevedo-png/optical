@@ -1,6 +1,6 @@
 ---
 title: Política de Privacidad
-version: 1.0
+version: 1.1
 effective: 2026-12-06
 ---
 
@@ -20,7 +20,7 @@ La óptica es responsable de contar con la base legal y el consentimiento de sus
 - **Cuenta y contacto:** nombre, correo electrónico, teléfono o WhatsApp, país, nombre de la óptica y rol de cada usuario.
 - **Datos de pacientes (registrados por la óptica):** datos de identificación y contacto, antecedentes, exámenes visuales, refracciones, diagnósticos, recetas, adaptaciones de lentes de contacto, ventas, cobros y archivos adjuntos.
 - **Datos de facturación:** plan contratado, estado de la suscripción y comprobantes de pago. Los datos de tarjeta los recibe directamente el procesador de pagos; Cortexia no almacena el número completo de la tarjeta.
-- **Datos técnicos y de uso:** dirección IP, tipo de navegador, registros de acceso y de auditoría, y eventos de uso del producto. [[PENDIENTE: confirmar el alcance de la analítica de uso cuando se defina la decisión sobre PostHog]]
+- **Datos técnicos:** dirección IP, tipo de navegador y registros de acceso y de auditoría, necesarios para la seguridad y el funcionamiento del servicio. No usamos herramientas de analítica ni de publicidad de terceros.
 
 ## 3. Para qué usamos la información {#finalidades}
 
@@ -61,13 +61,14 @@ Usted puede solicitar el **acceso, la rectificación, la eliminación y la oposi
 ## 7. Retención y eliminación de datos {#retencion}
 
 - Mientras la cuenta esté activa conservamos los datos para prestar el servicio.
-- Si la cuenta se **cancela o se suspende**, los datos se conservan durante **3 meses**:
-  - **Mes 1:** el administrador de la óptica puede exportar sus datos por sí mismo desde la plataforma.
-  - **Meses 2 y 3:** la exportación se realiza únicamente por solicitud a [info@cortexiagt.com](mailto:info@cortexiagt.com).
-  - **Pasados los 3 meses:** los datos se eliminan de forma definitiva y no podrán recuperarse.
-- Podemos conservar información mínima de facturación y registros de auditoría por el tiempo que exija la ley o que sea necesario para resolver disputas.
-
-[[PENDIENTE: la aplicación automática de esta regla de retención y borrado aún no está activa en el sistema; confirmar la fecha de entrada en operación antes de publicar]]
+- Si la cuenta se **cancela o se suspende**, aplica este calendario (contado desde la fecha de suspensión):
+  - **Primeros 30 días:** el administrador de la óptica puede exportar sus datos por sí mismo desde la plataforma.
+  - **Días 31 al 90:** la exportación se realiza únicamente por solicitud a [info@cortexiagt.com](mailto:info@cortexiagt.com).
+  - **Avisos por correo:** enviamos un aviso al suspender la cuenta, un recordatorio el día 25 y un aviso final el día 83.
+  - **Día 90:** si la cuenta sigue suspendida, se eliminan de forma definitiva los **datos de pacientes y datos clínicos** (pacientes, consultas y exámenes, recetas, adaptaciones de lentes de contacto, enlaces para compartir recetas y citas). Esta eliminación no puede deshacerse.
+- Si la óptica regulariza su pago antes del día 90, la cuenta se reactiva y no se elimina nada.
+- Los archivos adjuntos de los exámenes dejan de ser accesibles al eliminar sus registros. [[PENDIENTE: el servicio de almacenamiento no ofrece borrado físico de archivos; confirmar con el proveedor cómo se garantiza su eliminación efectiva]]
+- El resto de la información de la cuenta (usuarios, inventario, ventas y facturación) y los registros de auditoría se conservan por el tiempo que exija la ley o que sea necesario para resolver disputas. [[PENDIENTE: definir el plazo y criterio de eliminación del resto de la cuenta, y si las ventas conservan el nombre del paciente]]
 
 ## 8. Seguridad {#seguridad}
 

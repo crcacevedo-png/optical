@@ -33,7 +33,7 @@ Para solicitarlo, escriba a [info@cortexiagt.com](mailto:info@cortexiagt.com) in
 
 ## 5. Cancelación {#cancelacion}
 
-Puede cancelar su suscripción en cualquier momento. Al cancelar, la cuenta queda suspendida y no pasa al plan gratuito; los datos se conservan por 3 meses antes de su eliminación definitiva (ver [Política de Privacidad](/privacidad#retencion)).
+Puede cancelar su suscripción en cualquier momento. Al cancelar, la cuenta queda suspendida y no pasa al plan gratuito; los datos de pacientes y clínicos se conservan hasta 90 días antes de su eliminación definitiva (ver [Política de Privacidad](/privacidad#retencion)).
 
 [[PENDIENTE: confirmar comportamiento real del sistema: si la cancelación surte efecto de inmediato o al final del período ya pagado]]
 
