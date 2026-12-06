@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { api, formatApiErrorDetail, useAuth } from '../context/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Input } from '../components/ui/input';
@@ -932,7 +933,7 @@ export default function SettingsPage() {
               <p className="text-sm text-slate-700">
                 <strong className="text-emerald-800">Tus datos clínicos son críticos.</strong> Cortexia Optical cumple con
                 principios de privacidad para datos de salud: consultas, recetas, diagnósticos y datos personales
-                de pacientes nunca son compartidos con terceros y se acceden únicamente con autenticación válida.
+                de pacientes se acceden únicamente con autenticación válida. No vendemos ni cedemos datos; solo los procesan proveedores que trabajan por cuenta de Cortexia (<Link to="/privacidad#proveedores" className="text-emerald-800 underline font-medium" data-testid="settings-privacy-providers-link">ver proveedores</Link>).
               </p>
             </div>
 

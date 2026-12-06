@@ -46,6 +46,7 @@ import SelfRegisterPage from './pages/SelfRegisterPage';
 import VerifyRegistrationPage from './pages/VerifyRegistrationPage';
 import LeadsAdminPage from './pages/LeadsAdminPage';
 import CollectionsPage from './pages/CollectionsPage';
+import LegalPage from './pages/LegalPage';
 import './App.css';
 
 function App() {
@@ -61,6 +62,10 @@ function App() {
           <Route path="/solicitar-plan" element={<PublicLeadFormPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route path="/privacidad" element={<LegalPage doc="privacidad" />} />
+          <Route path="/terminos" element={<LegalPage doc="terminos" />} />
+          <Route path="/reembolsos" element={<LegalPage doc="reembolsos" />} />
+          <Route path="/cookies" element={<LegalPage doc="cookies" />} />
           <Route
             path="/"
             element={

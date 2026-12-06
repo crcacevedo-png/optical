@@ -15,6 +15,7 @@ import {
   ShoppingCart, DollarSign, Building2, UserCog, BarChart3,
   Glasses, LogOut, Menu, X, ChevronDown, ClipboardList, Store, Eye, Settings, Truck, CreditCard, Megaphone, Key, ShieldAlert, Rocket, Activity, HandCoins, LifeBuoy, Tent, Sparkles, Mail, UserPlus, Banknote, Wallet
 } from 'lucide-react';
+import { LegalFooter } from '../components/legal/LegalFooter';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -302,6 +303,7 @@ export default function MainLayout() {
               <Outlet />
             </>
           )}
+          <LegalFooter className="mt-10 pb-2" />
         </div>
       </main>
       <ChangeMyPasswordDialog open={showPasswordDialog} onOpenChange={setShowPasswordDialog} />

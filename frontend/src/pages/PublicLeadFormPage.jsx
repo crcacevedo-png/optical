@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { LegalFooter } from '../components/legal/LegalFooter';
+
 import axios from 'axios';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -197,6 +199,7 @@ export default function PublicLeadFormPage() {
             </form>
           </div>
         )}
+        <LegalFooter className="mt-6" />
       </div>
     </div>
   );

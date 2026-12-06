@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import axios from 'axios';
+import { LegalFooter } from '../components/legal/LegalFooter';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
@@ -431,6 +432,7 @@ export default function SelfRegisterPage() {
             )}
           </div>
         </div>
+        <LegalFooter className="px-4 pb-6" showCopyright />
       </main>
     </div>
   );

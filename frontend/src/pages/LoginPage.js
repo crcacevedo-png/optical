@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth, formatApiErrorDetail } from '../context/AuthContext';
+import { LegalFooter } from '../components/legal/LegalFooter';
 import { Mail, Lock, Eye, EyeOff, Users, Package, Calendar, FileText, ShoppingCart } from 'lucide-react';
 
 const LOGO_URL = 'https://customer-assets.emergentagent.com/job_eyecare-erp/artifacts/80lobcqc_logo%20cortexia%20optical%20transparente.png';
@@ -45,7 +46,7 @@ export default function LoginPage() {
     <div className="login-root min-h-screen w-full grid grid-cols-1 lg:grid-cols-[45%_55%]" data-testid="login-page">
 
       {/* ═══════ LEFT PANEL — Form ═══════ */}
-      <div className="login-left relative flex items-center justify-center px-6 py-10 sm:px-12 overflow-hidden">
+      <div className="login-left relative flex items-center justify-center px-6 pt-10 pb-16 sm:px-12 overflow-hidden">
         {/* Decorative curve - top left */}
         <svg
           className="absolute -top-32 -left-32 w-[420px] h-[420px] pointer-events-none"
@@ -209,6 +210,7 @@ export default function LoginPage() {
             </div>
           </form>
         </div>
+        <LegalFooter className="absolute bottom-4 inset-x-0 z-10 px-6" />
       </div>
 
       {/* ═══════ RIGHT PANEL — Optical Store Hero ═══════ */}

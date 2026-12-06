@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, ArrowLeft, CheckCircle } from 'lucide-react';
 import { api, formatApiErrorDetail } from '../context/AuthContext';
+import { LegalFooter } from '../components/legal/LegalFooter';
 import { Button } from '../components/ui/button';
 import { toast } from 'sonner';
 
@@ -156,6 +157,7 @@ export default function ForgotPasswordPage() {
             </div>
           )}
         </div>
+        <LegalFooter className="mt-6" />
       </div>
     </div>
   );
