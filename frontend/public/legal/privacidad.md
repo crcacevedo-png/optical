@@ -1,6 +1,6 @@
 ---
 title: Política de Privacidad
-version: 1.1
+version: 1.2
 effective: 2026-12-06
 ---
 
@@ -44,7 +44,7 @@ Para operar la plataforma usamos los siguientes proveedores. Todos operan desde 
 | Resend | Envío de correos del servicio | Nombre y correo del destinatario, contenido del aviso |
 | Stripe | Cobro de suscripciones | Datos de facturación y de pago de la óptica |
 
-Estos proveedores tratan los datos únicamente para prestarnos el servicio. Podemos actualizar esta lista; cuando el cambio sea relevante, publicaremos una nueva versión de esta política. [[PENDIENTE: confirmar si existen otros proveedores o subencargados y los acuerdos de procesamiento firmados con cada uno]]
+Estos proveedores tratan los datos únicamente para prestarnos el servicio. No utilizamos ningún otro proveedor que tenga acceso a datos de ópticas o de pacientes. Si esta lista cambia, publicaremos una nueva versión de esta política.
 
 ## 5. Cookies y tecnologías similares {#cookies}
 
@@ -65,10 +65,10 @@ Usted puede solicitar el **acceso, la rectificación, la eliminación y la oposi
   - **Primeros 30 días:** el administrador de la óptica puede exportar sus datos por sí mismo desde la plataforma.
   - **Días 31 al 90:** la exportación se realiza únicamente por solicitud a [info@cortexiagt.com](mailto:info@cortexiagt.com).
   - **Avisos por correo:** enviamos un aviso al suspender la cuenta, un recordatorio el día 25 y un aviso final el día 83.
-  - **Día 90:** si la cuenta sigue suspendida, se eliminan de forma definitiva los **datos de pacientes y datos clínicos** (pacientes, consultas y exámenes, recetas, adaptaciones de lentes de contacto, enlaces para compartir recetas y citas). Esta eliminación no puede deshacerse.
+  - **Día 90:** si la cuenta sigue suspendida, se eliminan de forma definitiva **todos los datos de la cuenta**: pacientes, datos clínicos (consultas, exámenes, recetas, adaptaciones y citas), inventario, ventas, cotizaciones, finanzas, proveedores, sucursales, tickets de soporte y usuarios. Esta eliminación no puede deshacerse.
 - Si la óptica regulariza su pago antes del día 90, la cuenta se reactiva y no se elimina nada.
-- Los archivos adjuntos de los exámenes dejan de ser accesibles al eliminar sus registros. [[PENDIENTE: el servicio de almacenamiento no ofrece borrado físico de archivos; confirmar con el proveedor cómo se garantiza su eliminación efectiva]]
-- El resto de la información de la cuenta (usuarios, inventario, ventas y facturación) y los registros de auditoría se conservan por el tiempo que exija la ley o que sea necesario para resolver disputas. [[PENDIENTE: definir el plazo y criterio de eliminación del resto de la cuenta, y si las ventas conservan el nombre del paciente]]
+- Los archivos adjuntos (por ejemplo, imágenes de exámenes y el logotipo) dejan de ser accesibles al eliminar sus registros. El servicio de almacenamiento no ofrece borrado físico inmediato de archivos, por lo que estos pueden permanecer en su infraestructura sin vínculo alguno con la cuenta y sin acceso desde la plataforma.
+- Se conservan únicamente los registros de **pagos y de historial de planes** (facturación) y los **registros de auditoría**, junto con un registro mínimo de la óptica, por el tiempo que exija la ley o que sea necesario para resolver disputas.
 
 ## 8. Seguridad {#seguridad}
 
@@ -86,4 +86,4 @@ Podemos actualizar esta política. Cada versión indica su número y la fecha en
 
 ## 11. Contacto {#contacto}
 
-Cortexia Technologies LLC · [info@cortexiagt.com](mailto:info@cortexiagt.com) · [[PENDIENTE: domicilio legal de la LLC]]
+Cortexia Technologies LLC · [info@cortexiagt.com](mailto:info@cortexiagt.com) · 2 S Biscayne Boulevard Ste 3200 - 7293, Miami, Florida, 33131, Estados Unidos.

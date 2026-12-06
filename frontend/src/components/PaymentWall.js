@@ -155,7 +155,7 @@ export function PaymentWall() {
                 <Trash2 className="w-4 h-4 mt-0.5 text-amber-700 shrink-0" />
                 <span>
                   Si la cuenta sigue suspendida, el <strong data-testid="payment-wall-purge-date">{fmtDate(status.retention.purge_on)}</strong> se
-                  eliminarán de forma definitiva los datos de pacientes y datos clínicos.
+                  eliminarán de forma definitiva todos los datos de la cuenta (pacientes, datos clínicos, inventario, ventas y usuarios).
                 </span>
               </p>
               {status.retention.export_available ? (

@@ -1,6 +1,6 @@
 ---
 title: Política de Cookies
-version: 1.1
+version: 1.2
 effective: 2026-12-06
 ---
 

@@ -4,6 +4,7 @@ import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Switch } from '../components/ui/switch';
+import { Input } from '../components/ui/input';
 import { Loader2, FlaskConical, Trash2, ShieldAlert } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -24,6 +25,8 @@ export default function DataPurgePage() {
   const [loading, setLoading] = useState(true);
   const [simulating, setSimulating] = useState(false);
   const [sim, setSim] = useState(null);
+  const [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
+  const [report, setReport] = useState(null);
 
   const load = useCallback(async () => {
     try {
@@ -37,6 +40,13 @@ export default function DataPurgePage() {
   }, []);
 
   useEffect(() => { load(); }, [load]);
+
+  useEffect(() => {
+    if (!/^\d{4}-\d{2}$/.test(month)) return;
+    api.get('/api/superadmin/data-retention/report', { params: { month } })
+      .then(({ data: d }) => setReport(d))
+      .catch((e) => toast.error(formatApiErrorDetail(e.response?.data?.detail) || 'No se pudo cargar el informe'));
+  }, [month]);
 
   const toggle = async (enabled) => {
     try {
@@ -72,7 +82,7 @@ export default function DataPurgePage() {
         <h1 className="font-heading text-2xl font-bold text-slate-900">Borrado de datos por suspensión</h1>
         <p className="text-sm text-slate-500 mt-1">
           Ópticas suspendidas: exportan por su cuenta durante 30 días, reciben avisos los días 25 y 83, y a los 90 días se eliminan
-          los datos de pacientes y clínicos (pacientes, consultas, recetas, adaptaciones, citas).
+          todos los datos de la cuenta (pacientes, datos clínicos, inventario, ventas y usuarios). Solo se conservan pagos, historial de planes y auditoría.
         </p>
       </div>
 
@@ -96,6 +106,44 @@ export default function DataPurgePage() {
               Simular hoy
             </Button>
           </div>
+        </CardContent>
+      </Card>
+
+      <Card className="border-slate-200/80" data-testid="purge-report">
+        <CardContent className="p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-heading text-lg font-semibold text-slate-900">Informe mensual</h2>
+            <Input type="month" value={month} onChange={(e) => setMonth(e.target.value)} className="w-44" data-testid="purge-report-month" />
+          </div>
+          {report && (
+            <>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                {[
+                  ['Suspendidas en el mes', report.suspended_count, `${report.still_suspended} siguen suspendidas`, 'report-suspended'],
+                  ['Avisos enviados', report.notices.day25 + report.notices.day83, `Día 25: ${report.notices.day25} · Día 83: ${report.notices.day83}`, 'report-notices'],
+                  ['Cuentas con datos eliminados', report.purged_count, 'en el mes', 'report-purged'],
+                  ['Registros eliminados', report.purged_records, 'en total', 'report-records'],
+                ].map(([label, value, hint, id]) => (
+                  <div key={id} className="rounded-xl border border-slate-200 p-4" data-testid={id}>
+                    <p className="text-xs text-slate-500">{label}</p>
+                    <p className="text-2xl font-bold text-slate-900">{value}</p>
+                    <p className="text-xs text-slate-500 mt-0.5">{hint}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs text-slate-500" data-testid="report-reasons">
+                Motivo: impago {report.suspended_by_reason.payment_failed || 0} · cancelación {report.suspended_by_reason.subscription_canceled || 0}.
+                Solo cuenta suspensiones vigentes o con datos ya eliminados; las ópticas reactivadas no aparecen.
+              </p>
+              {report.purged.length > 0 && (
+                <ul className="text-sm divide-y divide-slate-100" data-testid="report-purged-list">
+                  {report.purged.map((p) => (
+                    <li key={p.company_id} className="py-2 flex justify-between"><span>{p.name}</span><span className="text-slate-500">{fmt(p.purged_at)} · {p.records} registros</span></li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
         </CardContent>
       </Card>
 

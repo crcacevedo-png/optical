@@ -666,7 +666,7 @@ def render_suspension_notice(admin_name: str, company_name: str, pay_link: str, 
         <p style="color:#334155;font-size:13px;line-height:1.6;margin:0;">
           <strong>Tus datos:</strong> durante los primeros <strong>30 dias</strong> puedes exportarlos tu mismo al iniciar sesion.
           Del dia 31 al 90 solo por solicitud a info@cortexiagt.com. Pasados <strong>90 dias</strong> sin regularizar,
-          los datos de pacientes y clinicos se eliminan de forma definitiva.
+          todos los datos de la cuenta (pacientes, datos clinicos, inventario, ventas y usuarios) se eliminan de forma definitiva.
         </p>
       </div>
     """
@@ -679,15 +679,15 @@ def render_retention_notice(admin_name: str, company_name: str, kind: str, expor
     admin_name, company_name = _e(admin_name), _e(company_name)
     if kind == "day83":
         body = (f"Faltan <strong>7 dias</strong>: el <strong style=\"color:{BRAND_RED};\">{_e(purge_on)}</strong> se eliminaran de forma "
-                "definitiva los datos de pacientes y datos clinicos (consultas, recetas, citas) de "
-                f"<strong>{company_name}</strong>. Esta accion no se puede deshacer. "
+                "definitiva todos los datos de la cuenta de "
+                f"<strong>{company_name}</strong> (pacientes, datos clinicos, inventario, ventas y usuarios). Esta accion no se puede deshacer. "
                 "Si necesitas una copia, escribe cuanto antes a info@cortexiagt.com. "
                 "Si regularizas el pago, tu cuenta se reactiva y no se elimina nada.")
         heading = "Aviso final: eliminacion de datos"
     else:
         body = (f"La cuenta de <strong>{company_name}</strong> lleva 25 dias suspendida. Puedes exportar tus datos tu mismo "
                 f"iniciando sesion hasta el <strong>{_e(export_until)}</strong>; despues solo por solicitud a info@cortexiagt.com. "
-                f"El <strong>{_e(purge_on)}</strong> se eliminaran de forma definitiva los datos de pacientes y clinicos si la cuenta "
+                f"El <strong>{_e(purge_on)}</strong> se eliminaran de forma definitiva todos los datos de la cuenta (pacientes, datos clinicos, inventario, ventas y usuarios) si "
                 "sigue suspendida.")
         heading = "Exporta tus datos"
     content = f"""

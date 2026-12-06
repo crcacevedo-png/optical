@@ -61,6 +61,52 @@ async def overview(user: dict = Depends(get_current_user)):
     return {"enabled": enabled, "companies": rows}
 
 
+def _month_bounds(month: str) -> tuple[str, str]:
+    try:
+        y, m = (int(x) for x in month.split("-"))
+        start = datetime(y, m, 1, tzinfo=timezone.utc)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Mes invalido (use AAAA-MM)")
+    end = datetime(y + (m == 12), 1 if m == 12 else m + 1, 1, tzinfo=timezone.utc)
+    return start.isoformat(), end.isoformat()
+
+
+@router.get("/report")
+async def monthly_report(month: str | None = None, user: dict = Depends(get_current_user)):
+    """Resumen mensual: opticas suspendidas, avisos enviados y datos eliminados."""
+    _require_superadmin(user)
+    month = month or datetime.now(timezone.utc).strftime("%Y-%m")
+    start, end = _month_bounds(month)
+    in_month = {"$gte": start, "$lt": end}
+    base = {"is_courtesy": {"$ne": True}}
+
+    suspended = [c async for c in db.companies.find({**base, "suspended_at": in_month}, {"name": 1, "suspended_reason": 1, "billing_state": 1})]
+    reasons = {}
+    for c in suspended:
+        r = c.get("suspended_reason") or "otro"
+        reasons[r] = reasons.get(r, 0) + 1
+    day25 = await db.companies.count_documents({**base, "retention_notices.day25_at": in_month})
+    day83 = await db.companies.count_documents({**base, "retention_notices.day83_at": in_month})
+    purged, by_coll = [], {}
+    async for c in db.companies.find({**base, "data_purged_at": in_month}, {"name": 1, "data_purged_at": 1, "data_purged_summary": 1}):
+        summ = c.get("data_purged_summary") or {}
+        for k, v in summ.items():
+            by_coll[k] = by_coll.get(k, 0) + v
+        purged.append({"company_id": str(c["_id"]), "name": c.get("name"), "purged_at": c.get("data_purged_at"),
+                       "records": sum(summ.values())})
+    return {
+        "month": month,
+        "suspended_count": len(suspended),
+        "suspended_by_reason": reasons,
+        "still_suspended": sum(1 for c in suspended if c.get("billing_state") == "suspended"),
+        "notices": {"day25": day25, "day83": day83},
+        "purged_count": len(purged),
+        "purged_records": sum(p["records"] for p in purged),
+        "purged_by_collection": by_coll,
+        "purged": purged,
+    }
+
+
 @router.post("/simulate")
 async def simulate(user: dict = Depends(get_current_user)):
     """Simulacion: devuelve lo que haria el ciclo de hoy, sin enviar correos ni borrar."""

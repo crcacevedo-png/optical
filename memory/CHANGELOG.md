@@ -1071,3 +1071,8 @@ Auditoria de seguridad completa (read-only) con 2 findings CRITICOS (P0) y vario
 - PostHog eliminado de `index.html`; textos legales v1.1.
 - Limitación: Object Storage no tiene API de borrado; los adjuntos quedan sin referencias (inaccesibles) pero no se eliminan físicamente.
 - Probado: iteration_24.json.
+
+## 2026-12-06 — Informe mensual + borrado total de la cuenta + legales sin pendientes (v1.2)
+- Borrado a los 90 días ahora elimina TODOS los datos de la cuenta (29 colecciones incl. users, ventas, inventario); se conservan payment_transactions, plan_history, audit_log y el registro mínimo de la empresa (is_active=False).
+- `GET /api/superadmin/data-retention/report?month=AAAA-MM` + sección "Informe mensual" en /admin/borrado-datos.
+- Legales v1.2 sin `[[PENDIENTE]]`: domicilio LLC (Miami), ley de Florida, cancelación = dejar de pagar (acceso hasta fin del período), reporte de cobros 30 días, tope 12 meses, sin SLA formal. Probado por script y captura (sin testing_agent).

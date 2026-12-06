@@ -1,6 +1,6 @@
 ---
 title: Política de Reembolsos
-version: 1.1
+version: 1.2
 effective: 2026-12-06
 ---
 
@@ -20,7 +20,7 @@ Esta política explica cómo funcionan los cobros, cambios de plan y devolucione
 
 ## 3. Cambio de plan {#cambio}
 
-Si cambia de plan durante un período de facturación, el cobro se **prorratea**: se acredita el tiempo no usado del plan anterior y se cobra la parte proporcional del nuevo plan. Stripe muestra el ajuste antes de confirmar. [[PENDIENTE: confirmar el tratamiento de los cambios a un plan de menor precio (crédito para el siguiente cobro o ajuste inmediato)]]
+Si cambia de plan durante un período de facturación, el cobro se **prorratea**: se acredita el tiempo no usado del plan anterior y se cobra la parte proporcional del nuevo plan. Esto aplica tanto al subir como al bajar de plan. El ajuste se refleja como un crédito o cargo en su siguiente factura.
 
 ## 4. Cobros que sí se devuelven {#devoluciones}
 
@@ -29,13 +29,11 @@ Devolveremos el importe cobrado en estos casos:
 - **Cobros duplicados:** se le cobró dos veces el mismo período.
 - **Cobros por error del sistema:** un cobro que no corresponde por una falla de la plataforma o de la facturación.
 
-Para solicitarlo, escriba a [info@cortexiagt.com](mailto:info@cortexiagt.com) indicando la óptica, la fecha y el monto del cobro. Revisaremos la solicitud y, si procede, la devolución se efectuará al mismo medio de pago. El plazo en que la acreditación se refleje depende de su banco. [[PENDIENTE: definir plazo máximo para reportar un cobro y plazo de respuesta del equipo]]
+Para solicitarlo, escriba a [info@cortexiagt.com](mailto:info@cortexiagt.com) indicando la óptica, la fecha y el monto del cobro. Revisaremos la solicitud y, si procede, la devolución se efectuará al mismo medio de pago. Debe reportar el cobro dentro de los **30 días** siguientes a la fecha en que se realizó. Le responderemos por correo. El plazo en que la acreditación se refleje depende de su banco.
 
 ## 5. Cancelación {#cancelacion}
 
-Puede cancelar su suscripción en cualquier momento. Al cancelar, la cuenta queda suspendida y no pasa al plan gratuito; los datos de pacientes y clínicos se conservan hasta 90 días antes de su eliminación definitiva (ver [Política de Privacidad](/privacidad#retencion)).
-
-[[PENDIENTE: confirmar comportamiento real del sistema: si la cancelación surte efecto de inmediato o al final del período ya pagado]]
+La cancelación se produce al dejar de pagar. Su acceso continúa hasta el final del período ya pagado y no se devuelve el tiempo no utilizado. Al terminar ese período, la cuenta queda suspendida y no pasa al plan gratuito; los datos se conservan hasta 90 días antes de su eliminación definitiva (ver [Política de Privacidad](/privacidad#retencion)).
 
 ## 6. Pagos fallidos {#fallidos}
 

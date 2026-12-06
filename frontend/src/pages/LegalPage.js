@@ -100,9 +100,6 @@ export default function LegalPage({ doc }) {
               <p className="mt-3 text-sm text-slate-500" data-testid="legal-meta">
                 Última actualización: <span data-testid="legal-effective">{formatEffective(meta.effective)}</span> · Versión <span data-testid="legal-version">{meta.version}</span>
               </p>
-              <p className="mt-3 text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
-                Borrador pendiente de revisión legal. Los textos resaltados como pendientes se completarán antes de la publicación final.
-              </p>
 
               <details className="lg:hidden mt-6 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3" data-testid="legal-toc-mobile">
                 <summary className="flex items-center gap-2 cursor-pointer text-sm font-medium text-[#1B2A49]"><ListTree className="w-4 h-4" /> Contenido</summary>

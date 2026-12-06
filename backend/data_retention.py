@@ -1,7 +1,8 @@
 """Retencion y borrado de datos clinicos tras la suspension de una optica.
 
 Reglas: dia 0 suspension; dias 0-30 el admin exporta por su cuenta; dia 25 recordatorio;
-dia 83 aviso final; dia 90 borrado definitivo de datos clinicos y de pacientes.
+dia 83 aviso final; dia 90 borrado definitivo de todos los datos de la cuenta (se conservan
+solo pagos, historial de planes y auditoria, mas el registro minimo de la optica).
 El reloj depende de `suspended_at`; los avisos y el borrado se marcan contra ese valor,
 asi una reactivacion + nueva suspension reinicia el ciclo.
 """
@@ -23,7 +24,12 @@ PURGE_COLLECTIONS = [
     "patients", "optical_consultations", "consultations", "eyeglass_prescriptions",
     "contact_lens_prescriptions", "scleral_prescriptions", "medical_prescriptions",
     "lens_adaptations", "rx_share_links", "appointments", "clinical_counters",
+    "sales", "quotations", "products", "stock", "inventory_movements", "suppliers",
+    "finance_entries", "cash_registers", "jornadas", "jornada_stock", "jornada_transfers",
+    "jornada_excel_uploads", "branches", "support_tickets", "announcement_metrics",
+    "reactivation_feedbacks", "sessions", "users",
 ]
+KEPT = "pagos (payment_transactions), historial de planes (plan_history) y auditoria (audit_log)"
 
 
 def _parse(iso):
@@ -133,7 +139,7 @@ async def _claim_notice(company: dict, kind: str) -> bool:
 
 
 async def purge_company(company: dict) -> dict | None:
-    """Borra datos clinicos y de pacientes de la optica. Devuelve el resumen o None si otro proceso la tomo."""
+    """Borra todos los datos de la cuenta (excepto pagos, planes y auditoria). Devuelve el resumen o None si otro proceso la tomo."""
     now = datetime.now(timezone.utc)
     stale = (now - timedelta(hours=1)).isoformat()
     claimed = await db.companies.update_one(
@@ -145,13 +151,16 @@ async def purge_company(company: dict) -> dict | None:
         return None
     flt = company_filter(company["_id"])
     summary = {}
+    uids = [u["_id"] async for u in db.users.find(flt, {"_id": 1})]
+    if uids:
+        await db.password_resets.delete_many({"user_id": {"$in": uids + [str(x) for x in uids]}})
     for coll in PURGE_COLLECTIONS:
         res = await db[coll].delete_many(flt)
         summary[coll] = res.deleted_count
     await db.companies.update_one({"_id": company["_id"]}, {
         "$set": {"data_purged_at": now.isoformat(), "data_purged_for": company.get("suspended_at"),
-                 "data_purged_summary": summary},
-        "$unset": {"purge_lock_at": ""},
+                 "data_purged_summary": summary, "is_active": False},
+        "$unset": {"purge_lock_at": "", "logo_storage_path": "", "logo_filename": ""},
     })
     from audit import log_audit
     await log_audit("data_purge", company_id=str(company["_id"]), target_id=str(company["_id"]),
@@ -166,9 +175,9 @@ async def _notify_superadmins_purge(company: dict, summary: dict):
         total = sum(summary.values())
         name = company.get("name", "Optica")
         await _notify_superadmins(
-            subject=f"[Cortexia] Datos clinicos ELIMINADOS: {name}",
+            subject=f"[Cortexia] Datos ELIMINADOS: {name}",
             html=_superadmin_alert_html("Borrado de datos ejecutado", [
-                f"Se eliminaron los datos clinicos y de pacientes de <strong>{name}</strong> "
+                f"Se eliminaron los datos de la cuenta de <strong>{name}</strong> "
                 f"tras 90 dias de suspension ({total} registros).",
             ]),
             tag="data_purge", event_type="data_purge", title="Datos eliminados por retencion",
