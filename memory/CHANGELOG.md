@@ -1059,3 +1059,9 @@ Auditoria de seguridad completa (read-only) con 2 findings CRITICOS (P0) y vario
 - El WhatsApp se envía como `+{código} {número}` y el backend (`registration.py`) lo normaliza a formato internacional.
 - **País guardado + moneda preseleccionada**: el ISO del país se persiste en el pending registration y en la empresa (`companies.country`). Al activar la cuenta, la moneda de la óptica se preselecciona según el país vía `currency_for_country()` en `currency_config.py` (mapa `CURRENCY_BY_COUNTRY`; default GTQ). El admin puede cambiarla luego en Configuración.
 - **Aviso en onboarding**: el paso "Elige la moneda de tu óptica" (`OnboardingPage.js`) muestra un banner dinámico "Detectamos que tu óptica usa [Nombre] (símbolo · código)" usando `useCurrency()`, indicando que ya quedó preseleccionada por el país del registro. data-testid: `onboarding-detected-currency`.
+
+## 2026-12-06 — Páginas legales públicas (Fase 1)
+- Rutas públicas `/privacidad`, `/terminos`, `/reembolsos`, `/cookies` (LegalPage.js + `public/legal/*.md` con front-matter title/version/effective). Marcas `[[PENDIENTE: ...]]` resaltadas.
+- LegalFooter en /login, /registro, /contacto, /solicitar-plan, /forgot-password y MainLayout.
+- Settings: texto de proveedores + enlace `/privacidad#proveedores`. index.html lang=es + descripción. Fuentes Inter/Outfit/Manrope self-hosted (@fontsource), sin Google Fonts. PostHog intacto.
+- Probado: iteration_23.json (todo OK tras reiniciar frontend por index.html).
